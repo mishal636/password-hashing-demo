@@ -1,0 +1,8 @@
+{
+  "name": "password-hashing-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shows how bcrypt hashes and salts a password",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "bcrypt": "^5.1.1", "express": "^4.21.2" }
+}

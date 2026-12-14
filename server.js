@@ -1,18 +1,19 @@
 const express = require("express");
-const bodyParser = require("body-parser");
 const bcrypt = require("bcrypt");
-const path = require("path");
 
 const app = express();
-app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static("public"));
 
-const users = {}; // simulated database
+const users = Object.create(null); // simulated database
+
+// bcrypt throws on anything that is not text, so check first.
+const isText = (...values) => values.every(v => typeof v === "string" && v);
 
 // Register API
 app.post("/api/register", async (req, res) => {
   const { username, password } = req.body;
+  if (!isText(username, password)) return res.status(400).json({ success: false, message: "Enter a username and password." });
   if (users[username]) return res.json({ success: false, message: "User already exists!" });
 
   const saltRounds = 10;
@@ -33,6 +34,7 @@ app.post("/api/register", async (req, res) => {
 // Login API
 app.post("/api/login", async (req, res) => {
   const { username, password } = req.body;
+  if (!isText(username, password)) return res.status(400).json({ success: false, message: "Enter a username and password." });
   const user = users[username];
   if (!user) return res.json({ success: false, message: "User not found!" });
 

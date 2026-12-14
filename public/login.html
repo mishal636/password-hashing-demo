@@ -26,12 +26,10 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 
   const result = await res.json();
   if (result.success) {
-    document.getElementById("result").innerHTML = `
-      ${result.message}<br/>
-      Entered Password: ${result.password}<br/>
-      Salt from DB: ${result.salt}<br/>
-      Hash from DB: ${result.hash}
-    `;
+    document.getElementById("result").innerText = `${result.message}
+Entered Password: ${result.password}
+Salt from DB: ${result.salt}
+Hash from DB: ${result.hash}`;
   } else {
     document.getElementById("result").textContent = result.message;
   }
